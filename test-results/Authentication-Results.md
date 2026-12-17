@@ -1,4 +1,3 @@
-
 # Authentication Test Execution Results
 
 ## Execution Information
@@ -25,39 +24,39 @@
 
 ---
 
-## TC-001 — Valid Login
+## TC-001 – Valid Login
 
 **Test Data:** standard_user / secret_sauce
 
 **Expected Result:** The user successfully logs in and is redirected to the product catalog.
 
-**Actual Result:** The user successfully logged in and was redirected to the product catalog. Product names, images, prices, and shopping cart buttons were displayed.
+**Actual Result:** The application successfully authenticated the user and displayed the product catalog.
 
 **Status:** PASS
 
-**Evidence:** TC-001-Valid-Login.png
+**Evidence:** [View Screenshot](TC-001-Valid-Login.png)
 
 ---
 
-## TC-002 — Invalid Password
+## TC-002 – Invalid Password
 
 **Test Data:** standard_user / Wrong123
 
-**Expected Result:** Authentication is denied and an appropriate error message is displayed.
+**Expected Result:** Authentication is denied and an invalid credentials error message is displayed.
 
-**Actual Result:** The application rejected the invalid credentials and displayed an authentication error. The user remained on the login page.
+**Actual Result:** The application prevented login and displayed the invalid credentials error message. However, the message was partially clipped in Opera GX.
 
-**Status:** PASS
-
-**Additional Observation:** The error message text was partially clipped in Opera GX. The issue was not reproduced in Microsoft Edge.
+**Status:** PASS (Functional)
 
 **Related Defect:** [BUG-001](../bug-reports/BUG-001.md)
 
-**Evidence:** TC-002-Invalid-Password.png and BUG-001 attachments.
+**Evidence:**
+- [Opera GX Screenshot](../bug-reports/Screenshot%202026-12-17%20155903.png)
+- [Microsoft Edge Screenshot](../bug-reports/Screenshot%202026-12-17%20160019.png)
 
 ---
 
-## TC-003 — Empty Username
+## TC-003 – Empty Username
 
 **Test Data:** Empty username / secret_sauce
 
@@ -67,11 +66,11 @@
 
 **Status:** PASS
 
-**Evidence:** TC-003-Empty-Username.png
+**Evidence:** [View Screenshot](TC-003-Empty-Username.png)
 
 ---
 
-## TC-004 — Empty Password
+## TC-004 – Empty Password
 
 **Test Data:** standard_user / Empty password
 
@@ -81,25 +80,25 @@
 
 **Status:** PASS
 
-**Evidence:** TC-004-Empty-Password.png
+**Evidence:** [View Screenshot](TC-004-Empty-Password.png)
 
 ---
 
-## TC-005 — Empty Credentials
+## TC-005 – Empty Credentials
 
 **Test Data:** Empty username / Empty password
 
 **Expected Result:** Authentication is denied and required field validation is displayed.
 
-**Actual Result:** The application prevented login and displayed the message "Epic sadface: Username is required" when both fields were empty.
+**Actual Result:** The application prevented login and displayed the message "Epic sadface: Username is required".
 
 **Status:** PASS
 
-**Evidence:** TC-005-Empty-Credentials.png
+**Evidence:** [View Screenshot](TC-005-Empty-Credentials.png)
 
 ---
 
-## TC-006 — Locked Account
+## TC-006 – Locked Account
 
 **Test Data:** locked_out_user / secret_sauce
 
@@ -109,25 +108,25 @@
 
 **Status:** PASS
 
-**Evidence:** TC-006-Locked-Account.png
+**Evidence:** [View Screenshot](TC-006-Locked-Account.png)
 
 ---
 
-## TC-007 — Password Masking
+## TC-007 – Password Masking
 
 **Test Data:** secret_sauce
 
 **Expected Result:** Password characters are masked by default during input.
 
-**Actual Result:** All entered password characters were masked in the password field before submitting the login form.
+**Actual Result:** All entered password characters were masked before submitting the login form.
 
 **Status:** PASS
 
-**Evidence:** TC-007-Password-Masking.png
+**Evidence:** [View Screenshot](TC-007-Password-Masking.png)
 
 ---
 
-## TC-008 — Logout
+## TC-008 – Logout
 
 **Test Data:** standard_user / secret_sauce
 
@@ -137,24 +136,18 @@
 
 **Status:** PASS
 
-**Evidence:** TC-008-Logout.png
+**Evidence:** [View Screenshot](TC-008-Logout.png)
 
 ---
 
 ## Defect Summary
 
-| Bug ID | Description | Type | Severity | Status |
-|---|---|---|---|---|
-| [BUG-001](../bug-reports/BUG-001.md) | Login error message is clipped in Opera GX | Visual | Low | Open |
+| Bug ID | Description | Severity | Status |
+|---|---|---|---|
+| [BUG-001](../bug-reports/BUG-001.md) | Login error message is partially clipped in Opera GX | Low | Open |
 
 ## Conclusion
 
-All eight planned functional authentication test cases were executed successfully.
+All eight functional authentication test cases passed. One visual defect was identified during cross-browser testing.
 
-One visual defect was identified in Opera GX and documented separately with cross-browser comparison evidence.
-
-The tested authentication functionality met the expected functional requirements. The identified visual defect did not prevent authentication validation.
-
-## Module Status
-
-Authentication testing completed.
+The authentication functionality remains operational, but the error message rendering issue in Opera GX requires further investigation.
